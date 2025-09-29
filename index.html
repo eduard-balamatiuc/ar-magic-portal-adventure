@@ -1,0 +1,384 @@
+<!-- import aframe and then ar.js with image tracking / location based features -->
+<script src="https://cdn.jsdelivr.net/gh/aframevr/aframe@1c2407b26c61958baa93967b5412487cd94b290b/dist/aframe-master.min.js"></script>
+<script src="https://raw.githack.com/AR-js-org/AR.js/master/aframe/build/aframe-ar-nft.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/supermedium/superframe@master/components/animation/dist/aframe-animation-component.min.js"></script>
+
+<!-- style for the loader -->
+<style>
+  .arjs-loader {
+    height: 100%;
+    width: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    background-color: rgba(0, 0, 0, 0.8);
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .arjs-loader div {
+    text-align: center;
+    font-size: 1.25em;
+    color: white;
+  }
+</style>
+
+<body style="margin : 0px; overflow: hidden;">
+  <!-- minimal loader shown until image descriptors are loaded. Loading may take a while according to the device computational power -->
+  <div class="arjs-loader">
+    <div>Loading AR Experience...</div>
+    <div style="font-size: 0.8em; margin-top: 10px;">The Magic Portal Adventure</div>
+  </div>
+
+  <!-- UI Elements -->
+  <div id="instructions" style="position: absolute; top: 10px; left: 10px; color: white; background: rgba(0,0,0,0.7); padding: 10px; border-radius: 5px; font-family: Arial; z-index: 1000; max-width: 300px;">
+    <div id="step1" style="display: block;">📱 Point camera at the first marker to begin your journey!</div>
+    <div id="step2" style="display: none;">🌟 Great! Now find the second marker to continue...</div>
+    <div id="step3" style="display: none;">🎭 Amazing! Find the third marker to complete your adventure!</div>
+    <div id="complete" style="display: none;">🏆 Quest Complete! Touch objects to interact!</div>
+  </div>
+
+  <!-- a-frame scene -->
+  <a-scene
+    vr-mode-ui="enabled: false;"
+    renderer="logarithmicDepthBuffer: true;"
+    embedded
+    arjs="trackingMethod: best; sourceType: webcam;debugUIEnabled: false;"
+    id="scene"
+  >
+    <!-- First Portal - "ap" marker -->
+    <a-nft
+      type="nft"
+      url="ap"
+      smooth="true"
+      smoothCount="10"
+      smoothTolerance=".01"
+      smoothThreshold="5"
+      id="marker1"
+    >
+      <!-- Welcome Portal -->
+      <a-entity
+        id="portal1"
+        gltf-model="BoxInstanced.gltf"
+        scale="30 30 30"
+        position="50 150 0"
+        animation="property: rotation; to: 0 360 0; loop: true; dur: 8000"
+        class="clickable"
+      ></a-entity>
+
+      <!-- Welcome Text -->
+      <a-text
+        value="Welcome, Traveler!\nTouch the portal to activate"
+        color="cyan"
+        align="center"
+        width="120"
+        position="50 80 0"
+        animation="property: position; to: 50 100 0; dir: alternate; loop: true; dur: 2000"
+      ></a-text>
+
+      <!-- Floating particles effect -->
+      <a-entity id="particles1">
+        <a-sphere color="gold" radius="2" position="20 150 10"
+                  animation="property: position; to: 80 200 -10; loop: true; dur: 3000"></a-sphere>
+        <a-sphere color="cyan" radius="1.5" position="80 150 -10"
+                  animation="property: position; to: 20 200 10; loop: true; dur: 3500"></a-sphere>
+        <a-sphere color="magenta" radius="1" position="50 180 15"
+                  animation="property: position; to: 50 120 -15; loop: true; dur: 4000"></a-sphere>
+      </a-entity>
+    </a-nft>
+
+    <!-- Second Portal - "alp" marker (only visible after first is found) -->
+    <a-nft
+      type="nft"
+      url="alp"
+      smooth="true"
+      smoothCount="10"
+      smoothTolerance=".01"
+      smoothThreshold="5"
+      id="marker2"
+      visible="false"
+    >
+      <!-- Mystic Gateway -->
+      <a-entity
+        id="portal2"
+        gltf-model="scene.gltf"
+        scale="0.8 0.8 0.8"
+        position="0 150 0"
+        animation="property: rotation; to: 0 -360 0; loop: true; dur: 10000"
+        class="clickable"
+      ></a-entity>
+
+      <!-- Gateway Text -->
+      <a-text
+        value="The Mystic Gateway\nYou've proven worthy!"
+        color="lime"
+        align="center"
+        width="100"
+        position="0 80 0"
+        animation="property: scale; to: 1.2 1.2 1.2; dir: alternate; loop: true; dur: 1500"
+      ></a-text>
+
+      <!-- Energy rings -->
+      <a-entity id="energy-rings">
+        <a-ring color="lime" radius-inner="40" radius-outer="45" position="0 150 0"
+                animation="property: rotation; to: 0 0 360; loop: true; dur: 2000"
+                material="opacity: 0.6"></a-ring>
+        <a-ring color="yellow" radius-inner="50" radius-outer="55" position="0 150 0"
+                animation="property: rotation; to: 0 0 -360; loop: true; dur: 2500"
+                material="opacity: 0.4"></a-ring>
+      </a-entity>
+    </a-nft>
+
+    <!-- Third Portal - "priza" marker (only visible after second is found) -->
+    <a-nft
+      type="nft"
+      url="priza"
+      smooth="true"
+      smoothCount="10"
+      smoothTolerance=".01"
+      smoothThreshold="5"
+      id="marker3"
+      visible="false"
+    >
+      <!-- Final Destination -->
+      <a-entity
+        id="portal3"
+        gltf-model="BoxInstanced.gltf"
+        scale="40 40 40"
+        position="0 150 0"
+        animation="property: rotation; to: 360 360 360; loop: true; dur: 6000"
+        material="color: gold; metalness: 0.8"
+        class="clickable"
+      ></a-entity>
+
+      <!-- Victory Text -->
+      <a-text
+        value="CONGRATULATIONS!\nYou've completed the journey!\nThe treasure is yours!"
+        color="gold"
+        align="center"
+        width="80"
+        position="0 60 0"
+        animation="property: rotation; to: 0 360 0; loop: true; dur: 4000"
+      ></a-text>
+
+      <!-- Victory celebration -->
+      <a-entity id="celebration">
+        <a-entity
+          geometry="primitive: cone; radiusBottom: 15; radiusTop: 0; height: 30"
+          material="color: gold"
+          position="30 200 0"
+          animation="property: position; to: 30 120 0; dir: alternate; loop: true; dur: 1000">
+        </a-entity>
+        <a-entity
+          geometry="primitive: cone; radiusBottom: 15; radiusTop: 0; height: 30"
+          material="color: cyan"
+          position="-30 200 0"
+          animation="property: position; to: -30 120 0; dir: alternate; loop: true; dur: 1200">
+        </a-entity>
+      </a-entity>
+    </a-nft>
+
+    <!-- Ambient lighting -->
+    <a-light type="ambient" color="#404040"></a-light>
+    <a-light type="directional" position="0 1 0" color="#ffffff" intensity="0.5"></a-light>
+
+    <!-- static camera that moves according to the device movements -->
+    <a-entity camera></a-entity>
+  </a-scene>
+
+  <!-- JavaScript for interaction and progression logic -->
+  <script>
+    // Game state management
+    let gameState = {
+      markersFound: [],
+      currentStep: 1,
+      interactionsEnabled: false
+    };
+
+    // Wait for scene to load
+    document.addEventListener('DOMContentLoaded', function() {
+      const scene = document.querySelector('#scene');
+
+      // Marker detection handlers
+      const marker1 = document.querySelector('#marker1');
+      const marker2 = document.querySelector('#marker2');
+      const marker3 = document.querySelector('#marker3');
+
+      // Marker 1 detection
+      marker1.addEventListener('markerFound', function() {
+        if (!gameState.markersFound.includes('marker1')) {
+          gameState.markersFound.push('marker1');
+          console.log('First portal discovered!');
+
+          // Update UI
+          document.getElementById('step1').style.display = 'none';
+          document.getElementById('step2').style.display = 'block';
+
+          // Enable second marker after 2 seconds
+          setTimeout(() => {
+            marker2.setAttribute('visible', 'true');
+            gameState.currentStep = 2;
+          }, 2000);
+
+          // Play welcome sound effect (simulated)
+          playSound('portal-activate');
+        }
+      });
+
+      // Marker 2 detection
+      marker2.addEventListener('markerFound', function() {
+        if (gameState.markersFound.includes('marker1') && !gameState.markersFound.includes('marker2')) {
+          gameState.markersFound.push('marker2');
+          console.log('Second portal discovered!');
+
+          // Update UI
+          document.getElementById('step2').style.display = 'none';
+          document.getElementById('step3').style.display = 'block';
+
+          // Enable third marker after 3 seconds
+          setTimeout(() => {
+            marker3.setAttribute('visible', 'true');
+            gameState.currentStep = 3;
+          }, 3000);
+
+          playSound('gateway-open');
+        }
+      });
+
+      // Marker 3 detection
+      marker3.addEventListener('markerFound', function() {
+        if (gameState.markersFound.includes('marker2') && !gameState.markersFound.includes('marker3')) {
+          gameState.markersFound.push('marker3');
+          console.log('Final destination reached!');
+
+          // Update UI
+          document.getElementById('step3').style.display = 'none';
+          document.getElementById('complete').style.display = 'block';
+
+          // Enable interactions
+          gameState.interactionsEnabled = true;
+          gameState.currentStep = 4;
+
+          playSound('victory');
+
+          // Trigger victory celebration
+          celebrateVictory();
+        }
+      });
+
+      // Click/Touch interactions
+      scene.addEventListener('click', function(event) {
+        if (gameState.interactionsEnabled && event.target.classList.contains('clickable')) {
+          handlePortalInteraction(event.target);
+        }
+      });
+    });
+
+    // Sound effect simulation
+    function playSound(soundType) {
+      console.log('Playing sound: ' + soundType);
+      // In a real implementation, you would play actual sound files
+      // For now, we'll use visual feedback
+      const body = document.body;
+      switch(soundType) {
+        case 'portal-activate':
+          body.style.backgroundColor = '#001122';
+          setTimeout(() => body.style.backgroundColor = '', 200);
+          break;
+        case 'gateway-open':
+          body.style.backgroundColor = '#002200';
+          setTimeout(() => body.style.backgroundColor = '', 300);
+          break;
+        case 'victory':
+          body.style.backgroundColor = '#222200';
+          setTimeout(() => body.style.backgroundColor = '', 500);
+          break;
+      }
+    }
+
+    // Portal interaction handler
+    function handlePortalInteraction(portal) {
+      console.log('Portal interacted with:', portal.id);
+
+      // Add special effects
+      const currentScale = portal.getAttribute('scale');
+      const newScale = {
+        x: currentScale.x * 1.2,
+        y: currentScale.y * 1.2,
+        z: currentScale.z * 1.2
+      };
+
+      portal.setAttribute('animation__click',
+        'property: scale; to: ' + newScale.x + ' ' + newScale.y + ' ' + newScale.z +
+        '; dur: 300; dir: alternate; loop: 1'
+      );
+
+      // Special interaction based on portal
+      if (portal.id === 'portal1') {
+        showMessage('The first portal whispers ancient secrets...');
+      } else if (portal.id === 'portal2') {
+        showMessage('The gateway reveals the path forward...');
+      } else if (portal.id === 'portal3') {
+        showMessage('The treasure portal grants you endless wisdom!');
+      }
+    }
+
+    // Victory celebration
+    function celebrateVictory() {
+      // Create additional celebratory elements
+      const instructions = document.getElementById('instructions');
+      instructions.style.background = 'linear-gradient(45deg, gold, cyan)';
+      instructions.style.animation = 'pulse 1s infinite';
+
+      // Add CSS animation for pulse effect
+      const style = document.createElement('style');
+      style.textContent = `
+        @keyframes pulse {
+          0% { transform: scale(1); }
+          50% { transform: scale(1.05); }
+          100% { transform: scale(1); }
+        }
+      `;
+      document.head.appendChild(style);
+    }
+
+    // Message display
+    function showMessage(message) {
+      const messageDiv = document.createElement('div');
+      messageDiv.style.cssText = `
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background: rgba(0,0,0,0.8);
+        color: white;
+        padding: 20px;
+        border-radius: 10px;
+        font-family: Arial;
+        text-align: center;
+        z-index: 10000;
+        animation: fadeInOut 3s ease-in-out;
+      `;
+
+      const fadeStyle = document.createElement('style');
+      fadeStyle.textContent = `
+        @keyframes fadeInOut {
+          0% { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
+          20% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+          80% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+          100% { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
+        }
+      `;
+      document.head.appendChild(fadeStyle);
+
+      messageDiv.textContent = message;
+      document.body.appendChild(messageDiv);
+
+      setTimeout(() => {
+        document.body.removeChild(messageDiv);
+      }, 3000);
+    }
+  </script>
+</body>
