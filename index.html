@@ -34,9 +34,9 @@
 
   <!-- UI Elements -->
   <div id="instructions" style="position: absolute; top: 10px; left: 10px; color: white; background: rgba(0,0,0,0.7); padding: 10px; border-radius: 5px; font-family: Arial; z-index: 1000; max-width: 300px;">
-    <div id="step1" style="display: block;">📱 Point camera at the first marker to begin your journey!</div>
-    <div id="step2" style="display: none;">🌟 Great! Now find the second marker to continue...</div>
-    <div id="step3" style="display: none;">🎭 Amazing! Find the third marker to complete your adventure!</div>
+    <div id="step1" style="display: block;">🔵 Point camera at the CIRCLE marker to begin your journey!</div>
+    <div id="step2" style="display: none;">🔺 Great! Now find the TRIANGLE marker to continue...</div>
+    <div id="step3" style="display: none;">🟦 Amazing! Find the SQUARE marker to complete your adventure!</div>
     <div id="complete" style="display: none;">🏆 Quest Complete! Touch objects to interact!</div>
   </div>
 
@@ -48,10 +48,10 @@
     arjs="trackingMethod: best; sourceType: webcam;debugUIEnabled: false;"
     id="scene"
   >
-    <!-- First Portal - "ap" marker -->
+    <!-- First Portal - Circle marker -->
     <a-nft
       type="nft"
-      url="ap"
+      url="circle"
       smooth="true"
       smoothCount="10"
       smoothTolerance=".01"
@@ -89,10 +89,10 @@
       </a-entity>
     </a-nft>
 
-    <!-- Second Portal - "alp" marker (only visible after first is found) -->
+    <!-- Second Portal - Triangle marker (only visible after first is found) -->
     <a-nft
       type="nft"
-      url="alp"
+      url="triangle"
       smooth="true"
       smoothCount="10"
       smoothTolerance=".01"
@@ -131,10 +131,10 @@
       </a-entity>
     </a-nft>
 
-    <!-- Third Portal - "priza" marker (only visible after second is found) -->
+    <!-- Third Portal - Square marker (only visible after second is found) -->
     <a-nft
       type="nft"
-      url="priza"
+      url="square"
       smooth="true"
       smoothCount="10"
       smoothTolerance=".01"

@@ -15,17 +15,17 @@ An immersive AR (Augmented Reality) web application that creates an interactive 
 
 **The Magic Portal Adventure** takes users on a mystical journey through three magical portals:
 
-1. **🚪 Welcome Portal (ap marker)** - The beginning of your journey
+1. **🔵 Welcome Portal (circle marker)** - The beginning of your journey
    - Rotating 3D portal with floating particle effects
    - Welcome message and instructions
    - Unlocks the second portal after discovery
 
-2. **🌀 Mystic Gateway (alp marker)** - The middle passage
+2. **🔺 Mystic Gateway (triangle marker)** - The middle passage
    - Complex 3D scene with animated energy rings
    - Only appears after the first portal is discovered
    - Unlocks the final portal after interaction
 
-3. **🏆 Treasure Portal (priza marker)** - The final destination
+3. **🔷 Treasure Portal (square marker)** - The final destination
    - Golden victory portal with celebration animations
    - Multiple interactive elements
    - Victory messages and completion rewards
@@ -61,14 +61,21 @@ An immersive AR (Augmented Reality) web application that creates an interactive 
 ## 📁 File Structure
 
 ```
-ar/
-├── index.html              # Main AR application
-├── README.md              # Project documentation
-├── *.fset, *.fset3, *.iset # NFT marker descriptors
-├── BoxInstanced.gltf      # 3D model for portals
-├── scene.gltf            # Complex 3D scene model
-├── scene.bin             # 3D scene data
-└── textures/             # Texture assets
+ar-magic-portal-adventure/
+├── index.html                    # Main AR application
+├── README.md                    # Project documentation
+├── MARKER_SETUP_GUIDE.md       # Detailed marker setup instructions
+├── circle_marker.png           # Circle marker image for printing
+├── triangle_marker.png         # Triangle marker image for printing
+├── square_marker.png           # Square marker image for printing
+├── circle.*, triangle.*, square.* # NFT marker descriptors
+├── BoxInstanced.gltf           # 3D model for portals
+├── scene.gltf                  # Complex 3D scene model
+├── scene.bin                   # 3D scene data
+├── create_markers.py           # Script to generate marker images
+├── setup_markers.py            # Script to setup marker files
+├── render.yaml                 # Render.com deployment config
+└── textures/                   # Texture assets
     └── Atlas_baseColor.png
 ```
 
@@ -80,16 +87,31 @@ ar/
 - Printed NFT markers or display them on screen
 
 ### Running the Application:
-1. Host the files on a web server (required for HTTPS)
-2. Access the application through your browser
-3. Allow camera permissions
-4. Point your camera at the first marker to begin
+1. Generate NFT marker files using the online tool (see MARKER_SETUP_GUIDE.md)
+2. Host the files on a web server (required for HTTPS)
+3. Print the three marker images (circle, triangle, square)
+4. Access the application through your browser
+5. Allow camera permissions
+6. Point your camera at the CIRCLE marker first to begin the adventure
 
 ### NFT Markers:
-The application uses three NFT markers:
-- `ap` - First portal marker
-- `alp` - Second portal marker
-- `priza` - Final portal marker
+The application uses three custom-generated geometric NFT markers:
+- 🔵 `circle` - First portal marker (Welcome Portal)
+- 🔺 `triangle` - Second portal marker (Mystic Gateway)
+- 🔷 `square` - Third portal marker (Treasure Portal)
+
+**Marker Images Included:**
+- `circle_marker.png` - High-contrast circle design
+- `triangle_marker.png` - High-contrast triangle design
+- `square_marker.png` - High-contrast square design
+
+**📋 Setup Instructions:**
+1. Use the NFT Marker Creator at https://carnaux.github.io/NFT-Marker-Creator/#/
+2. Upload each marker image to generate `.fset`, `.fset3`, and `.iset` files
+3. Replace placeholder marker files with generated ones
+4. Print markers and test the experience
+
+See `MARKER_SETUP_GUIDE.md` for detailed step-by-step instructions.
 
 ## 🌐 Deployment
 
